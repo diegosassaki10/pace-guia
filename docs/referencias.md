@@ -25,3 +25,10 @@ Lidas em 28/11/2026. Onde só consegui o resumo ou uma citação de terceiros, e
 
 ## Zonas Z1–Z5
 Convenção de prática (nível C). Frações da velocidade de referência (VC, ou 10 km projetado quando só há um teste). Nenhuma fonte revisada por pares valida esses limites.
+
+## O que determina o desempenho em prova e a posição da velocidade crítica
+- Bassett DR Jr, Howley ET. *Med Sci Sports Exerc* 2000;32(1):70-84. doi:10.1097/00005768-200001000-00012. O VO₂máx fixa o limite superior do desempenho de resistência; economia de corrida e fração utilizada do VO₂máx também pesam; a velocidade no limiar de lactato integra os três e é o melhor previsor fisiológico (lido no resumo).
+- Joyner MJ. Modeling: optimal marathon performance on the basis of physiological factors (1991). PubMed 2022559. O VO₂máx fixa o teto aeróbio, o limiar de lactato se relaciona à fração sustentável em provas acima de ~3000 m, e a economia interage com os dois (lido no resumo).
+- Hunter B, Meyler S, Maunder E, Cox TH, Muniz-Pumares D. *Int J Sports Physiol Perform* 2024;19(9):963-972. doi:10.1123/ijspp.2024-0101. Revisão de 26 estudos, 527 participantes: o primeiro limiar (moderado-pesado) ocorreu em 82,3% da velocidade crítica (IC 95%: 81,1 a 83,6). Lido no resumo.
+
+**Observação para o app:** os limites das zonas Z1–Z5 (convenção) não foram alinhados a esse achado. Na convenção atual a fronteira Z2/Z3 está em 88% da velocidade de referência, não em ~82%.
