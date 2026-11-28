@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { COOPER, PROJECTION, ZONES, CV_MODEL } from '../js/constants.js';
-import { cooperVo2, cooperAvgPaceSecPerKm, projectTime, projectRaces, zonesFromPace, criticalSpeed } from '../js/calc.js';
+import { cooperVo2, cooperAvgPaceSecPerKm, projectTime, projectRaces, zonesFromPace, criticalSpeed, plausiblePace } from '../js/calc.js';
 
 const close = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} != ${b}`);
 
@@ -86,4 +86,12 @@ test('criticalSpeed: 5 km e 3 km dentro de 2–15 min não avisam janela', () =>
   const r = criticalSpeed(500, 880);
   assert.equal(r.ok, true);
   assert.ok(!r.warnings.some(w => /15 min/.test(w)));
+});
+
+test('plausiblePace: recusa ritmos que nenhum humano corre ou que não são corrida', () => {
+  assert.equal(plausiblePace(300), true);
+  assert.equal(plausiblePace(600), true);
+  assert.equal(plausiblePace(60), false);
+  assert.equal(plausiblePace(2000), false);
+  assert.equal(plausiblePace(NaN), false);
 });

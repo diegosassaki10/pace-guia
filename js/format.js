@@ -42,3 +42,10 @@ export function parseDistanceMeters(text) {
   if (!(v > 0)) return null;
   return v <= 10 ? Math.round(v * 1000) : v;
 }
+
+/** Máscara de digitação: "2510" -> "25:10". Até 5 dígitos; com 2 ou menos fica como veio. */
+export function maskTime(text) {
+  const digits = String(text ?? '').replace(/\D/g, '').slice(0, 5);
+  if (digits.length <= 2) return digits;
+  return `${digits.slice(0, -2)}:${digits.slice(-2)}`;
+}

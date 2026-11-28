@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4B2F9A">
+  <title>Pace Guia · testes de corrida e pace de prova</title>
+  <meta name="description" content="Faça o teste de Cooper, de 3 km ou de 5 km e veja seu VO₂máx estimado, o pace de prova e as zonas de treino.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%234B2F9A%27/%3E%3Crect y=%2714%27 width=%2732%27 height=%274%27 fill=%27%23fff%27/%3E%3Crect width=%278%27 height=%2732%27 fill=%27%23D6F35C%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <nav class="tabs" aria-label="Seções do app">
+    <p class="brand">Pace Guia</p>
+    <ul role="tablist">
+      <li><button role="tab" id="tab-inicio" aria-controls="panel-inicio" aria-selected="true">Início</button></li>
+      <li><button role="tab" id="tab-cooper" aria-controls="panel-cooper" aria-selected="false" tabindex="-1">Cooper 12′</button></li>
+      <li><button role="tab" id="tab-t3" aria-controls="panel-t3" aria-selected="false" tabindex="-1">Teste 3 km</button></li>
+      <li><button role="tab" id="tab-t5" aria-controls="panel-t5" aria-selected="false" tabindex="-1">Teste 5 km</button></li>
+      <li><button role="tab" id="tab-fontes" aria-controls="panel-fontes" aria-selected="false" tabindex="-1">Referências</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- INÍCIO -->
+    <section id="panel-inicio" role="tabpanel" aria-labelledby="tab-inicio">
+      <h1>Escolha um teste e digite o resultado</h1>
+      <p class="lead">As estimativas aparecem enquanto você digita. Nada precisa de login e o último valor fica salvo neste aparelho.</p>
+
+      <div class="lanes">
+        <div class="lane" data-lane="cooper">
+          <h2><button class="lane-head" id="head-cooper" aria-expanded="false" aria-controls="body-cooper">
+            <span class="lane-name">Cooper 12 min<small>Distância percorrida em 12 minutos</small></span>
+            <span class="chip" id="chip-cooper" hidden></span>
+          </button></h2>
+          <div class="lane-body" id="body-cooper" hidden>
+            <label for="in-cooper">Distância percorrida, em metros</label>
+            <input id="in-cooper" type="text" inputmode="decimal" autocomplete="off" placeholder="2400" aria-describedby="out-cooper">
+            <div class="out" id="out-cooper" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="lane" data-lane="t3">
+          <h2><button class="lane-head" id="head-t3" aria-expanded="false" aria-controls="body-t3">
+            <span class="lane-name">Teste de 3 km<small>Tempo para correr 3 km</small></span>
+            <span class="chip" id="chip-t3" hidden></span>
+          </button></h2>
+          <div class="lane-body" id="body-t3" hidden>
+            <label for="in-t3">Seu tempo, em minutos e segundos</label>
+            <input id="in-t3" type="text" inputmode="numeric" autocomplete="off" placeholder="15:00" maxlength="6" aria-describedby="out-t3">
+            <div class="out" id="out-t3" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="lane" data-lane="t5">
+          <h2><button class="lane-head" id="head-t5" aria-expanded="false" aria-controls="body-t5">
+            <span class="lane-name">Teste de 5 km<small>Tempo para correr 5 km</small></span>
+            <span class="chip" id="chip-t5" hidden></span>
+          </button></h2>
+          <div class="lane-body" id="body-t5" hidden>
+            <label for="in-t5">Seu tempo, em minutos e segundos</label>
+            <input id="in-t5" type="text" inputmode="numeric" autocomplete="off" placeholder="26:00" maxlength="6" aria-describedby="out-t5">
+            <div class="out" id="out-t5" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="block" id="block-vc" hidden aria-live="polite">
+        <h2>Velocidade crítica</h2>
+        <div id="out-vc"></div>
+      </section>
+
+      <section class="block" id="block-zonas" hidden aria-live="polite">
+        <h2>Suas zonas de ritmo</h2>
+        <div id="out-zonas"></div>
+      </section>
+    </section>
+
+    <!-- COOPER -->
+    <section id="panel-cooper" role="tabpanel" aria-labelledby="tab-cooper" hidden class="doc">
+      <h1>Cooper 12 minutos</h1>
+      <p class="lead">Você corre o máximo que conseguir em 12 minutos e anota a distância. A distância vira uma estimativa do seu VO₂máx.</p>
+
+      <h2>Como fazer</h2>
+      <ul>
+        <li>Escolha um trecho plano e medido: pista de 400 m ou um percurso de GPS conferido.</li>
+        <li>Aquecimento de uns 10 minutos leves, mais duas ou três acelerações curtas.</li>
+        <li>Corra em ritmo constante. Largar forte demais é o erro mais comum, e cobra caro nos últimos minutos.</li>
+        <li>No fim dos 12 minutos, pare e anote a distância em metros.</li>
+        <li>Para comparar um teste com outro, repita no mesmo lugar, no mesmo horário e com calor parecido.</li>
+      </ul>
+
+      <h2>O que o número quer dizer</h2>
+      <p>O app mostra uma faixa, não um valor exato. O VO₂máx de campo é estimado, nunca medido, e a equação de Cooper nasceu de um grupo de militares em 1968, com correlação em torno de 0,90 com o teste de laboratório. Em um estudo com homens jovens sedentários, ela superestimou o VO₂máx em cerca de 3 mL/kg/min. Trate a faixa como ordem de grandeza e use-a para ver evolução, não para se comparar com outras pessoas.</p>
+      <p><span class="selo">Nível B</span> Equação publicada e usada há décadas, com erro conhecido. A largura da faixa (±4) é uma convenção do app.</p>
+    </section>
+
+    <!-- 3 KM -->
+    <section id="panel-t3" role="tabpanel" aria-labelledby="tab-t3" hidden class="doc">
+      <h1>Teste de 3 km</h1>
+      <p class="lead">Você corre 3 km no menor tempo possível, de forma bem distribuída. O tempo vira projeção de pace para 5 e 10 km e uma faixa para meia e maratona.</p>
+
+      <h2>Como fazer</h2>
+      <ul>
+        <li>Pista ou percurso plano, aquecido como no Cooper.</li>
+        <li>Ritmo o mais parelho que conseguir. Se o primeiro quilômetro for o mais rápido, o teste perdeu valor.</li>
+        <li>Faça em um dia diferente do 5 km, com pelo menos 48 horas entre os dois. Essa janela é convenção de prática, não regra medida.</li>
+        <li>Digite o tempo só com números: <strong>1500</strong> vira <strong>15:00</strong>.</li>
+      </ul>
+
+      <h2>O que o app faz com o tempo</h2>
+      <p>5 e 10 km saem como número. Meia e maratona saem sempre como faixa, porque projetar uma prova longa a partir de um teste curto costuma ser otimista: em um estudo com mais de 2.300 corredores recreativos, a fórmula usual acertou bem até a meia, mas errou a maratona por 10 minutos ou mais, para menos, em metade deles.</p>
+      <p>Se você preencher só este teste, as zonas usam o seu 10 km projetado como referência. Preenchendo também o de 5 km, as zonas passam a partir da velocidade crítica.</p>
+      <p><span class="selo">Nível B</span> projeção de 5 e 10 km. <span class="selo">Nível C</span> faixa de 21 e 42 km e zonas.</p>
+    </section>
+
+    <!-- 5 KM -->
+    <section id="panel-t5" role="tabpanel" aria-labelledby="tab-t5" hidden class="doc">
+      <h1>Teste de 5 km</h1>
+      <p class="lead">Mesmo princípio do 3 km, com mais fôlego. É o teste que mais se parece com a sua prova.</p>
+
+      <h2>Como fazer</h2>
+      <ul>
+        <li>Faça descansado e longe do 3 km, com pelo menos 48 horas de intervalo.</li>
+        <li>Largue em um ritmo que você acredita conseguir manter até o fim. Acelere só na última volta, se sobrar.</li>
+        <li>Digite o tempo só com números: <strong>2600</strong> vira <strong>26:00</strong>.</li>
+      </ul>
+
+      <h2>Os dois testes juntos</h2>
+      <p>Com 3 km e 5 km preenchidos, o app calcula a velocidade crítica: o ritmo que separa o esforço que dá para sustentar do esforço que cobra a conta. As zonas passam a ser ancoradas nela. O D′, a reserva acima da velocidade crítica, aparece em segundo plano porque duas tentativas dão um valor impreciso. Ele nunca deve decidir estratégia de prova.</p>
+      <p>O modelo foi validado para esforços de 2 a 15 minutos. O 5 km da maioria dos corredores passa disso, então o app mostra o aviso e trata a velocidade crítica como estimativa.</p>
+      <p><span class="selo">Nível B</span> modelo linear distância × tempo. <span class="selo">Nível C</span> limites das zonas.</p>
+    </section>
+
+    <!-- REFERÊNCIAS -->
+    <section id="panel-fontes" role="tabpanel" aria-labelledby="tab-fontes" hidden class="doc">
+      <h1>Referências</h1>
+      <p class="lead">Cada selo no app aponta para o tipo de base por trás do número.</p>
+      <ul class="legenda">
+        <li><span class="selo">Nível A</span> medida ou validada para a finalidade.</li>
+        <li><span class="selo">Nível B</span> modelo ou equação publicados, com limites conhecidos.</li>
+        <li><span class="selo">Nível C</span> convenção de prática, sem validação própria.</li>
+      </ul>
+
+      <h2>Cooper 12 minutos</h2>
+      <ul class="refs">
+        <li>Cooper KH. A means of assessing maximal oxygen intake: correlation between field and treadmill testing. JAMA. 1968;203(3). doi:10.1001/jama.1968.03140030033008</li>
+        <li>Bandyopadhyay A. Validity of Cooper's 12-minute run test for estimation of maximum oxygen uptake in male university students. Biol Sport. 2015;32(1):59-63.</li>
+      </ul>
+
+      <h2>Projeção entre distâncias</h2>
+      <ul class="refs">
+        <li>Riegel PS. Athletic records and human endurance. American Scientist. 1981;69(3):285-290.</li>
+        <li>Vickers AJ, Vertosick EA. An empirical study of race times in recreational endurance runners. BMC Sports Sci Med Rehabil. 2016;8:26. doi:10.1186/s13102-016-0052-y</li>
+        <li>Drake JP, Finke A, Ferguson RA. Modelling human endurance: power laws vs critical power. Eur J Appl Physiol. 2024;124:507-526. doi:10.1007/s00421-023-05274-5</li>
+      </ul>
+
+      <h2>Velocidade crítica</h2>
+      <ul class="refs">
+        <li>Modelo linear distância × tempo, proposto por Monod e Scherrer (1965) e descrito em Eur J Appl Physiol. 2021, doi:10.1007/s00421-021-04675-8. O trabalho original não foi consultado.</li>
+        <li>Duração em que o modelo é considerado válido (2 a 15 minutos), conforme citado em Drake et al. (2024), acima.</li>
+      </ul>
+
+      <h2>O que não tem fonte</h2>
+      <p>A largura de ±4 mL/kg/min no VO₂máx, o limite lento de 21 e 42 km e os limites das zonas Z1 a Z5 são convenções do app. Nenhum desses valores foi validado em estudo.</p>
+    </section>
+  </main>
+
+  <footer class="safety">
+    <p>Teste máximo exige saúde em dia. Se você tem doença cardíaca, dor no peito ou tontura ao correr, converse com seu médico antes. Pare se passar mal.</p>
+  </footer>
+</div>
+<script type="module" src="js/app.js"></script>
+<noscript><p style="padding:1rem">Este app precisa de JavaScript para calcular os resultados.</p></noscript>
+</body>
+</html>

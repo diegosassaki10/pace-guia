@@ -49,3 +49,7 @@ export const ZONES = [
   { id: 'Z4', label: 'Limiar (em torno da VC)', fromPct: 0.97, toPct: 1.03 },
   { id: 'Z5', label: 'Forte (acima da VC)', fromPct: 1.03, toPct: 1.12 },
 ];
+
+// Limites de pace aceitos como digitação plausível (s/km): de 2:30 a 15:00 por km.
+// Existe só para barrar erro de formato; convenção do app; nível C.
+export const PACE_LIMITS = { minSecPerKm: 150, maxSecPerKm: 900 };

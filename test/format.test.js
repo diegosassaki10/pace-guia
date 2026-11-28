@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTime, formatTime, formatDuration, formatPace, parseDistanceMeters } from '../js/format.js';
+import { parseTime, formatTime, formatDuration, formatPace, parseDistanceMeters, maskTime } from '../js/format.js';
 
 test('parseTime lê m:ss em segundos', () => {
   assert.equal(parseTime('25:10'), 1510);
@@ -29,4 +29,14 @@ test('parseDistanceMeters recusa negativo, zero e vazio', () => {
   for (const bad of ['-5', '0', '', 'abc']) {
     assert.equal(parseDistanceMeters(bad), null, `deveria recusar "${bad}"`);
   }
+});
+
+test('maskTime insere os dois pontos antes dos dois últimos dígitos', () => {
+  assert.equal(maskTime('2510'), '25:10');
+  assert.equal(maskTime('510'), '5:10');
+  assert.equal(maskTime('25'), '25');
+  assert.equal(maskTime(''), '');
+  assert.equal(maskTime('25:10'), '25:10');
+  assert.equal(maskTime('ab12x345'), '123:45');
+  assert.equal(maskTime('1234567'), '123:45');
 });

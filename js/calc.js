@@ -1,5 +1,5 @@
 // Cálculos do Pace Guia. Módulo puro: sem DOM, sem armazenamento.
-import { COOPER, PROJECTION, ZONES, CV_MODEL } from './constants.js';
+import { COOPER, PROJECTION, ZONES, CV_MODEL, PACE_LIMITS } from './constants.js';
 
 /**
  * VO2máx estimado pelo Cooper 12 min, como faixa (mL/kg/min).
@@ -70,4 +70,9 @@ export function criticalSpeed(t3, t5) {
     warnings.push('O modelo foi validado para esforços de 2 a 15 min. Seu teste passa disso: trate a VC como estimativa.');
   }
   return { ok: true, cv, cvPaceSecPerKm: 1000 / cv, dPrime, warnings };
+}
+
+/** Barra ritmo impossível (erro de digitação) antes de qualquer cálculo. */
+export function plausiblePace(secPerKm) {
+  return secPerKm >= PACE_LIMITS.minSecPerKm && secPerKm <= PACE_LIMITS.maxSecPerKm;
 }
