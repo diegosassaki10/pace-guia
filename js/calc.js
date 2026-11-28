@@ -1,5 +1,5 @@
 // Cálculos do Pace Guia. Módulo puro: sem DOM, sem armazenamento.
-import { COOPER, PROJECTION, ZONES } from './constants.js';
+import { COOPER, PROJECTION, ZONES, CV_MODEL } from './constants.js';
 
 /**
  * VO2máx estimado pelo Cooper 12 min, como faixa (mL/kg/min).
@@ -49,4 +49,25 @@ export function zonesFromPace(refPaceSecPerKm) {
     fastSecPerKm: refPaceSecPerKm / z.toPct,
     slowSecPerKm: refPaceSecPerKm / z.fromPct,
   }));
+}
+
+/**
+ * Velocidade crítica pelo modelo linear distância x tempo, com 3 km e 5 km.
+ * D' sai null quando o resultado é fisicamente impossível (teste provavelmente não máximo).
+ */
+export function criticalSpeed(t3, t5) {
+  if (!(t3 > 0) || !(t5 > 0)) return { ok: false, reason: 'Preencha os dois tempos.' };
+  if (t5 <= t3) return { ok: false, reason: 'O tempo do 5 km precisa ser maior que o do 3 km.' };
+  const cv = 2000 / (t5 - t3);
+  const dRaw = 3000 - cv * t3;
+  const warnings = [];
+  let dPrime = dRaw;
+  if (t5 / 5 < t3 / 3 || dRaw <= 0) {
+    warnings.push('Seu 5 km saiu mais rápido que o 3 km: um dos testes provavelmente não foi máximo. Refaça antes de confiar na VC.');
+    dPrime = null;
+  }
+  if ([t3, t5].some(t => t < CV_MODEL.minTrialSeconds || t > CV_MODEL.maxTrialSeconds)) {
+    warnings.push('O modelo foi validado para esforços de 2 a 15 min. Seu teste passa disso: trate a VC como estimativa.');
+  }
+  return { ok: true, cv, cvPaceSecPerKm: 1000 / cv, dPrime, warnings };
 }

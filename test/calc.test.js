@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { COOPER, PROJECTION, ZONES } from '../js/constants.js';
-import { cooperVo2, cooperAvgPaceSecPerKm, projectTime, projectRaces, zonesFromPace } from '../js/calc.js';
+import { COOPER, PROJECTION, ZONES, CV_MODEL } from '../js/constants.js';
+import { cooperVo2, cooperAvgPaceSecPerKm, projectTime, projectRaces, zonesFromPace, criticalSpeed } from '../js/calc.js';
 
 const close = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} != ${b}`);
 
@@ -55,4 +55,35 @@ test('zonesFromPace: 5 zonas, Z1 a mais lenta, sem lacunas', () => {
 test('zonesFromPace: Z4 envolve o pace de referência', () => {
   const z4 = zonesFromPace(300).find(x => x.id === 'Z4');
   assert.ok(z4.fastSecPerKm < 300 && 300 < z4.slowSecPerKm);
+});
+
+test('criticalSpeed: 3 km em 12:00 e 5 km em 21:40 dão VC de 290 s/km', () => {
+  const r = criticalSpeed(720, 1300);
+  assert.equal(r.ok, true);
+  close(r.cv, 2000 / 580, 1e-9);
+  close(r.cvPaceSecPerKm, 290, 1e-6);
+  close(r.dPrime, 3000 - (2000 / 580) * 720, 1e-6);
+});
+test('criticalSpeed: 5 km mais rápido ou igual ao 3 km é impossível', () => {
+  for (const [t3, t5] of [[1300, 720], [720, 720]]) {
+    const r = criticalSpeed(t3, t5);
+    assert.equal(r.ok, false);
+    assert.ok(r.reason.length > 0);
+  }
+});
+test('criticalSpeed: pace do 5 km mais rápido que o do 3 km gera aviso de teste não máximo', () => {
+  const r = criticalSpeed(900, 1400);
+  assert.equal(r.ok, true);
+  assert.ok(r.warnings.some(w => /máximo/i.test(w)));
+  assert.equal(r.dPrime, null);
+});
+test('criticalSpeed: 5 km acima de 15 min avisa sobre a janela do modelo', () => {
+  const r = criticalSpeed(720, 1300);
+  assert.ok(1300 > CV_MODEL.maxTrialSeconds);
+  assert.ok(r.warnings.some(w => /15 min/.test(w)));
+});
+test('criticalSpeed: 5 km e 3 km dentro de 2–15 min não avisam janela', () => {
+  const r = criticalSpeed(500, 880);
+  assert.equal(r.ok, true);
+  assert.ok(!r.warnings.some(w => /15 min/.test(w)));
 });
