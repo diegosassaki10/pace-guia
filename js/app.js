@@ -5,6 +5,7 @@ import {
   cooperVo2, cooperAvgPaceSecPerKm, projectRaces, zonesFromPace, criticalSpeed, plausiblePace,
 } from './calc.js';
 import { saveResult, loadResult } from './storage.js';
+import { buildSummary } from './summary.js';
 
 const $ = (sel) => document.querySelector(sel);
 const KEYS = ['cooper', 't3', 't5'];
@@ -157,6 +158,15 @@ function render() {
   } else {
     zonesBlock.hidden = true;
   }
+
+  // resumo para WhatsApp: o aluno escolhe o contato na própria conversa
+  const summary = buildSummary({
+    cooperM: c.status === 'ok' ? c.d : undefined,
+    t3: t3.status === 'ok' ? t3.sec : undefined,
+    t5: t5.status === 'ok' ? t5.sec : undefined,
+  });
+  $('#share-wrap').hidden = !summary;
+  $('#share').href = summary ? `https://wa.me/?text=${encodeURIComponent(summary)}` : '#';
 }
 
 /* ---------- raias ---------- */

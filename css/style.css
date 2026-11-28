@@ -118,6 +118,13 @@ tr.alvo td:first-child { padding-left: .5rem; }
 /* blocos abaixo das raias */
 .block { margin-top: 1.5rem; background: var(--papel); border-radius: var(--raio); padding: 1.25rem; }
 
+.share { margin: 1.5rem 0 0; }
+.btn {
+  display: inline-block; padding: .8rem 1.4rem; border-radius: var(--raio);
+  background: var(--tinta); color: #fff; font-weight: 700; text-decoration: none;
+}
+.btn:hover { background: var(--pista-escura); }
+
 /* páginas explicativas */
 .doc h2 { margin-top: 1.75rem; }
 .doc p, .doc li { max-width: 40rem; }
