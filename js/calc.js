@@ -76,3 +76,17 @@ export function criticalSpeed(t3, t5) {
 export function plausiblePace(secPerKm) {
   return secPerKm >= PACE_LIMITS.minSecPerKm && secPerKm <= PACE_LIMITS.maxSecPerKm;
 }
+
+/**
+ * Escolhe a referência das zonas: velocidade crítica se houver os dois testes coerentes,
+ * senão o 10 km projetado do 5 km, senão o do 3 km. Sem testes de tempo: null.
+ */
+export function pickZoneReference({ t3, t5 } = {}) {
+  if (t3 > 0 && t5 > 0) {
+    const cv = criticalSpeed(t3, t5);
+    if (cv.ok) return { basis: 'cv', refPaceSecPerKm: cv.cvPaceSecPerKm, cv };
+  }
+  if (t5 > 0) return { basis: 't5', refPaceSecPerKm: projectRaces(t5, 5000).k10 / 10, cv: null };
+  if (t3 > 0) return { basis: 't3', refPaceSecPerKm: projectRaces(t3, 3000).k10 / 10, cv: null };
+  return null;
+}

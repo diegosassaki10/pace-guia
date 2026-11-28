@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { COOPER, PROJECTION, ZONES, CV_MODEL } from '../js/constants.js';
-import { cooperVo2, cooperAvgPaceSecPerKm, projectTime, projectRaces, zonesFromPace, criticalSpeed, plausiblePace } from '../js/calc.js';
+import { cooperVo2, cooperAvgPaceSecPerKm, projectTime, projectRaces, zonesFromPace, criticalSpeed, plausiblePace, pickZoneReference } from '../js/calc.js';
 
 const close = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} != ${b}`);
 
@@ -94,4 +94,26 @@ test('plausiblePace: recusa ritmos que nenhum humano corre ou que não são corr
   assert.equal(plausiblePace(60), false);
   assert.equal(plausiblePace(2000), false);
   assert.equal(plausiblePace(NaN), false);
+});
+
+test('pickZoneReference: com os dois testes usa a velocidade crítica', () => {
+  const r = pickZoneReference({ t3: 720, t5: 1300 });
+  assert.equal(r.basis, 'cv');
+  close(r.refPaceSecPerKm, 290, 1e-6);
+});
+test('pickZoneReference: só 5 km usa o 10 km projetado', () => {
+  const r = pickZoneReference({ t5: 1300 });
+  assert.equal(r.basis, 't5');
+  close(r.refPaceSecPerKm, projectRaces(1300, 5000).k10 / 10);
+});
+test('pickZoneReference: só 3 km usa o 10 km projetado dele', () => {
+  const r = pickZoneReference({ t3: 720 });
+  assert.equal(r.basis, 't3');
+  close(r.refPaceSecPerKm, projectRaces(720, 3000).k10 / 10);
+});
+test('pickZoneReference: dois testes incoerentes caem para o 5 km', () => {
+  assert.equal(pickZoneReference({ t3: 1300, t5: 720 }).basis, 't5');
+});
+test('pickZoneReference: sem testes de tempo devolve null', () => {
+  assert.equal(pickZoneReference({}), null);
 });

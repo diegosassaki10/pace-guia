@@ -2,7 +2,7 @@
 // como HTML: só números e frases fixas entram nos templates.
 import { parseTime, parseDistanceMeters, maskTime, formatPace, formatDuration } from './format.js';
 import {
-  cooperVo2, cooperAvgPaceSecPerKm, projectRaces, zonesFromPace, criticalSpeed, plausiblePace,
+  cooperVo2, cooperAvgPaceSecPerKm, projectRaces, zonesFromPace, criticalSpeed, plausiblePace, pickZoneReference,
 } from './calc.js';
 import { saveResult, loadResult } from './storage.js';
 import { buildSummary } from './summary.js';
@@ -144,15 +144,19 @@ function render() {
     vcBlock.hidden = true;
   }
 
-  // zonas: velocidade crítica se houver, senão o 10 km projetado do teste preenchido
+  // zonas: mesma regra de referência do resumo (velocidade crítica, senão 10 km projetado)
   const zonesBlock = $('#block-zonas');
-  let refPace = null;
-  let basis = '';
-  if (cv) { refPace = cv.cvPaceSecPerKm; basis = 'a velocidade crítica'; }
-  else if (t5.status === 'ok') { refPace = projectRaces(t5.sec, 5000).k10 / 10; basis = 'o seu 10 km projetado a partir do teste de 5 km'; }
-  else if (t3.status === 'ok') { refPace = projectRaces(t3.sec, 3000).k10 / 10; basis = 'o seu 10 km projetado a partir do teste de 3 km'; }
-  if (refPace) {
-    $('#out-zonas').innerHTML = `${zonesTable(refPace)}
+  const ref = pickZoneReference({
+    t3: t3.status === 'ok' ? t3.sec : undefined,
+    t5: t5.status === 'ok' ? t5.sec : undefined,
+  });
+  if (ref) {
+    const basis = {
+      cv: 'a velocidade crítica',
+      t5: 'o seu 10 km projetado a partir do teste de 5 km',
+      t3: 'o seu 10 km projetado a partir do teste de 3 km',
+    }[ref.basis];
+    $('#out-zonas').innerHTML = `${zonesTable(ref.refPaceSecPerKm)}
       <p class="nota"><span class="selo">Nível C</span> Zonas por convenção de prática, tendo como referência ${basis}. Não são limiares medidos. A Z4 fica em volta da referência.</p>`;
     zonesBlock.hidden = false;
   } else {
